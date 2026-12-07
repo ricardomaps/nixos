@@ -44,6 +44,7 @@
       EDITOR = "hx";
       VISUAL = "hx";
     };
+    loadSessionVariables = true;
     settings = {
       completions = {
         algorithm = "fuzzy";

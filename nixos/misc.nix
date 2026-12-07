@@ -12,7 +12,13 @@
     pciutils
     helium-browser
     dolphin-emu
+    slurp
+    river
+    river-channel
   ];
+
+  programs.gpu-screen-recorder.enable = true;
+  programs.kdeconnect.enable = true;
 
   # bashless system activation
   system.nixos-init.enable = true;

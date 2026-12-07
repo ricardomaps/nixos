@@ -1,10 +1,9 @@
 {
+  networking.firewall.enable = true;
   networking.dhcpcd.enable = false;
 
   # uses nftables instead of iptables
   networking.nftables.enable = true;
-
-  networking.firewall.enable = true;
 
   # hosts file based blocklist
   networking.stevenblack = {

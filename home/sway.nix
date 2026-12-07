@@ -1,11 +1,9 @@
 {
   pkgs,
   lib,
+  config,
   ...
 }:
-let
-  inherit (lib.meta) getExe;
-in
 {
   wayland.windowManager.sway = {
     enable = true;
@@ -14,10 +12,10 @@ in
     wrapperFeatures.gtk = true;
     config = {
       modifier = "Mod4";
-      terminal = "alacritty";
-      menu = "${getExe pkgs.noctalia} msg panel-toggle launcher";
+      terminal = "ghostty";
       bars = [];
       defaultWorkspace = "workspace number 5";
+      menu = "";
       gaps = {
         inner = 5;
         outer = 5;
@@ -36,6 +34,8 @@ in
         { command = "noctalia"; }
       ];
       keybindings = lib.mkOptionDefault {
+        "${config.wayland.windowManager.sway.config.modifier}+Shift+c" = "kill";
+        "${config.wayland.windowManager.sway.config.modifier}+space" = "exec noctalia msg panel-toggle launcher";
         "--locked XF86AudioRaiseVolume" = "exec noctalia msg volume-up";
         "--locked XF86AudioLowerVolume" = "exec noctalia msg volume-down";
         "--locked XF86AudioMute" = "exec noctalia msg volume-mute";
@@ -51,7 +51,6 @@ in
       shadows enable
       blur enable
       blur_xray disable
-      for_window [app_id="Alacritty"] opacity 0.85
     '';
   };
   

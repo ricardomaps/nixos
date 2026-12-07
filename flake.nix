@@ -48,6 +48,7 @@
           nixpkgs.overlays = [
             (final: prev: {
               helium-browser = inputs.helium.packages.x86_64-linux.default;
+              openmono = final.callPackage ./packages/openmono.nix { };
             })
           ];
         }

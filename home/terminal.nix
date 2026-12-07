@@ -1,39 +1,18 @@
 {
-  pkgs,
-  ...
-}:
-{
-  home.packages = [
-    pkgs.ueberzugpp
-  ];
-
-  programs.alacritty = {
+  programs.ghostty = {
     enable = true;
-    theme = "catppuccin_mocha";
     settings = {
-      font = {
-        normal.family = "JetBrainsMono Nerd Font";
-        size = 14;
-      };
-      mouse.hide_when_typing = true;
-      selection.save_to_clipboard = true;
-      terminal.shell = "nu";
-      keyboard.bindings = [
-        {
-          action = "ScrollLineUp";
-          key = "ArrowUp";
-          mods = "Shift";
-        }
-        {
-          action = "ScrollLineDown";
-          key = "ArrowDown";
-          mods = "Shift";
-        }
-        {
-          action = "CreateNewWindow";
-          key = "N";
-          mods = "Control|Shift";
-        }
+      theme = "Gruvbox Material Dark";
+      font-size = 15;
+      font-family = "OpenMono Nerd";
+      font-feature = [
+        "-calt"
+      ];
+      copy-on-select = "clipboard";
+      command = "nu";
+      keybind = [
+        "shift+up=scroll_page_lines:-1"
+        "shift+down=scroll_page_lines:1"
       ];
     };
   };
